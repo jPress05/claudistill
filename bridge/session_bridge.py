@@ -25,7 +25,8 @@ CLAUDE_CODE_SESSIONS_DIR = APP_SUPPORT_CLAUDE / "claude-code-sessions"
 LOCAL_AGENT_SESSIONS_DIR = APP_SUPPORT_CLAUDE / "local-agent-mode-sessions"
 CLAUDE_PROJECTS_DIR = Path.home() / ".claude" / "projects"
 CACHE_DIR = Path.home() / "Library" / "Caches" / "io.github.jpress05.Claudistill"
-INDEX_CACHE_PATH = CACHE_DIR / "index_cache_v1.json"
+INDEX_CACHE_VERSION = 2
+INDEX_CACHE_PATH = CACHE_DIR / f"index_cache_v{INDEX_CACHE_VERSION}.json"
 
 SCRATCH_KEY = "__scratch__"
 SCRATCH_NAME = "Scratch / No Project"
@@ -50,6 +51,18 @@ def _extract_text_content(content: Any, detailed: bool = False) -> str:
                     text_parts.append(f"Input: {json.dumps(tool_input, indent=2)}\n")
         return "\n".join(text_parts)
     return str(content)
+
+
+def _human_queued_command_attachment(entry: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    if entry.get("type") != "attachment":
+        return None
+    att = entry.get("attachment")
+    if not isinstance(att, dict) or att.get("type") != "queued_command":
+        return None
+    origin = att.get("origin")
+    if not isinstance(origin, dict) or origin.get("kind") != "human":
+        return None
+    return att
 
 
 def extract_conversation(jsonl_path: Path, detailed: bool = False) -> List[Dict[str, str]]:
@@ -88,6 +101,21 @@ def extract_conversation(jsonl_path: Path, detailed: bool = False) -> List[Dict[
                                     "timestamp": entry.get("timestamp", ""),
                                 }
                             )
+                elif etype == "attachment":
+                    att = _human_queued_command_attachment(entry)
+                    if att is not None:
+                        prompt = att.get("prompt")
+                        if isinstance(prompt, (str, list)):
+                            text = _extract_text_content(prompt)
+                            if text and text.strip():
+                                ts = entry.get("timestamp") or att.get("timestamp") or ""
+                                conversation.append(
+                                    {
+                                        "role": "user",
+                                        "content": text,
+                                        "timestamp": ts if isinstance(ts, str) else "",
+                                    }
+                                )
                 elif detailed:
                     if etype == "tool_use":
                         tool_data = entry.get("tool", {})
@@ -152,6 +180,7 @@ def fast_jsonl_stats(jsonl_path: Path, cache: Dict[str, Dict[str, Any]]) -> Dict
     cached = cache.get(key)
     if (
         cached
+        and cached.get("cacheVersion") == INDEX_CACHE_VERSION
         and cached.get("mtime_ns") == stat.st_mtime_ns
         and cached.get("size") == stat.st_size
     ):
@@ -171,6 +200,7 @@ def fast_jsonl_stats(jsonl_path: Path, cache: Dict[str, Dict[str, Any]]) -> Dict
                 # Fast-path binary checks avoid decoding huge non-message records (api blobs, attachments)
                 is_user = b'"type":"user"' in raw or b'"type": "user"' in raw
                 is_asst = b'"type":"assistant"' in raw or b'"type": "assistant"' in raw
+                is_queued_cmd = b'"queued_command"' in raw
                 is_title = (
                     b'"type":"custom-title"' in raw
                     or b'"type": "custom-title"' in raw
@@ -179,7 +209,7 @@ def fast_jsonl_stats(jsonl_path: Path, cache: Dict[str, Dict[str, Any]]) -> Dict
                 )
                 need_cwd = cwd is None and b'"cwd"' in raw
 
-                if not (is_user or is_asst or is_title or need_cwd):
+                if not (is_user or is_asst or is_queued_cmd or is_title or need_cwd):
                     continue
 
                 try:
@@ -231,10 +261,31 @@ def fast_jsonl_stats(jsonl_path: Path, cache: Dict[str, Dict[str, Any]]) -> Dict
                                 first_ts = ts
                             if last_ts is None or ts > last_ts:
                                 last_ts = ts
+                elif etype == "attachment":
+                    att = _human_queued_command_attachment(entry)
+                    if att is not None:
+                        prompt = att.get("prompt")
+                        if isinstance(prompt, (str, list)):
+                            text = _extract_plain_text(prompt)
+                            if text:
+                                user_count += 1
+                                if first_user_preview is None:
+                                    cleaned = _clean_preview(text)
+                                    if cleaned:
+                                        first_user_preview = cleaned
+                                ts_str = entry.get("timestamp") or att.get("timestamp")
+                                if isinstance(ts_str, str) and ts_str:
+                                    ts = _parse_iso_ts(ts_str)
+                                    if ts is not None:
+                                        if first_ts is None or ts < first_ts:
+                                            first_ts = ts
+                                        if last_ts is None or ts > last_ts:
+                                            last_ts = ts
     except Exception:
         pass
 
     result = {
+        "cacheVersion": INDEX_CACHE_VERSION,
         "mtime_ns": stat.st_mtime_ns,
         "size": stat.st_size,
         "userCount": user_count,
