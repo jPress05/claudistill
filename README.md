@@ -1,6 +1,6 @@
-# Claude Session Extractor
+# Claudistill
 
-A native macOS SwiftUI app for browsing, searching, previewing, and exporting local Claude Code Desktop, Claude CLI, and Claude Cowork conversation transcripts. Runs 100% locally with zero external Python packages.
+A native macOS SwiftUI app to extract, browse, search, preview, and export local Claude Code Desktop, Claude CLI, and Claude Cowork conversation transcripts. Runs 100% locally with zero external Python packages.
 
 ## Features
 
@@ -21,25 +21,25 @@ A native macOS SwiftUI app for browsing, searching, previewing, and exporting lo
 
 ```bash
 brew tap jPress05/tap
-brew install --cask claude-session-extractor-app
+brew install --cask claudistill
 ```
 
 Or install in one command:
 
 ```bash
-brew install --cask jPress05/tap/claude-session-extractor-app
+brew install --cask jPress05/tap/claudistill
 ```
 
 > **First launch (Gatekeeper):** Releases are ad-hoc signed rather than Apple-notarized. If macOS blocks the app on first launch, run:
 > ```bash
-> xattr -dr com.apple.quarantine "/Applications/Claude Session Extractor.app"
+> xattr -dr com.apple.quarantine "/Applications/Claudistill.app"
 > ```
 
 ## Build from Source
 
 ```bash
-git clone https://github.com/jPress05/claude-session-extractor-app.git
-cd claude-session-extractor-app
+git clone https://github.com/jPress05/claudistill.git
+cd claudistill
 ./scripts/build_app.sh --install
 ```
 

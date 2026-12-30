@@ -2,9 +2,9 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APP_DISPLAY_NAME="Claude Session Extractor"
-EXECUTABLE_NAME="ClaudeSessionExtractor"
-BUNDLE_ID="io.github.jpress05.ClaudeSessionExtractor"
+APP_DISPLAY_NAME="Claudistill"
+EXECUTABLE_NAME="Claudistill"
+BUNDLE_ID="io.github.jpress05.Claudistill"
 VERSION="1.0.0"
 BUILD_NUMBER="1"
 
@@ -150,7 +150,7 @@ done
 echo "==> Built: $APP_BUNDLE"
 
 if [[ "$CREATE_ZIP" == true ]]; then
-  ZIP_PATH="$BUILD_DIR/Claude-Session-Extractor-${VERSION}.zip"
+  ZIP_PATH="$BUILD_DIR/Claudistill-${VERSION}.zip"
   rm -f "$ZIP_PATH"
   echo "==> Packaging release archive..."
   ditto -c -k --norsrc --noextattr --keepParent "$APP_BUNDLE" "$ZIP_PATH"

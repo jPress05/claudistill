@@ -2,20 +2,20 @@
 import PackageDescription
 
 let package = Package(
-    name: "ClaudeSessionExtractor",
+    name: "Claudistill",
     platforms: [
         .macOS(.v14)
     ],
     products: [
         .executable(
-            name: "ClaudeSessionExtractor",
-            targets: ["ClaudeSessionExtractor"]
+            name: "Claudistill",
+            targets: ["Claudistill"]
         )
     ],
     targets: [
         .executableTarget(
-            name: "ClaudeSessionExtractor",
-            path: "Sources/ClaudeSessionExtractor"
+            name: "Claudistill",
+            path: "Sources/Claudistill"
         )
     ]
 )

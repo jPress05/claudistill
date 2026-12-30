@@ -13,12 +13,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct ClaudeSessionExtractorApp: App {
+struct ClaudistillApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var store = AppStore()
 
     var body: some Scene {
-        WindowGroup("Claude Session Extractor") {
+        WindowGroup("Claudistill") {
             MainContentView(store: store)
                 .frame(minWidth: 920, maxWidth: .infinity, minHeight: 560, maxHeight: .infinity)
                 .task {

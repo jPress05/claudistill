@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Self-contained Python 3 stdlib bridge for Claude Session Extractor.
+Self-contained Python 3 stdlib bridge for Claudistill.
 
 Combines local session metadata from Claude Code Desktop
 (~/Library/Application Support/Claude/claude-code-sessions/) with transcript
@@ -24,7 +24,7 @@ APP_SUPPORT_CLAUDE = Path.home() / "Library" / "Application Support" / "Claude"
 CLAUDE_CODE_SESSIONS_DIR = APP_SUPPORT_CLAUDE / "claude-code-sessions"
 LOCAL_AGENT_SESSIONS_DIR = APP_SUPPORT_CLAUDE / "local-agent-mode-sessions"
 CLAUDE_PROJECTS_DIR = Path.home() / ".claude" / "projects"
-CACHE_DIR = Path.home() / "Library" / "Caches" / "io.github.jpress05.ClaudeSessionExtractor"
+CACHE_DIR = Path.home() / "Library" / "Caches" / "io.github.jpress05.Claudistill"
 INDEX_CACHE_PATH = CACHE_DIR / "index_cache_v1.json"
 
 SCRATCH_KEY = "__scratch__"
@@ -1260,7 +1260,7 @@ def search_sessions_content(query: str, max_results: int = 100) -> Dict[str, Any
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Claude Session Extractor Python Bridge")
+    parser = argparse.ArgumentParser(description="Claudistill Python Bridge")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("list", help="List all discovered sessions as JSON")
