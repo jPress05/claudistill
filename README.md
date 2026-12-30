@@ -34,10 +34,6 @@ brew install --cask jPress05/tap/claude-session-extractor
 > ```bash
 > xattr -dr com.apple.quarantine "/Applications/Claude Session Extractor.app"
 > ```
-> Or install with `--no-quarantine`:
-> ```bash
-> brew install --cask --no-quarantine jPress05/tap/claude-session-extractor
-> ```
 
 ## Build from Source
 
