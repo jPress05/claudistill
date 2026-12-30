@@ -21,13 +21,13 @@ A native macOS SwiftUI app for browsing, searching, previewing, and exporting lo
 
 ```bash
 brew tap jPress05/tap
-brew install --cask claude-session-extractor
+brew install --cask claude-session-extractor-app
 ```
 
 Or install in one command:
 
 ```bash
-brew install --cask jPress05/tap/claude-session-extractor
+brew install --cask jPress05/tap/claude-session-extractor-app
 ```
 
 > **First launch (Gatekeeper):** Releases are ad-hoc signed rather than Apple-notarized. If macOS blocks the app on first launch, run:
@@ -38,8 +38,8 @@ brew install --cask jPress05/tap/claude-session-extractor
 ## Build from Source
 
 ```bash
-git clone https://github.com/jPress05/claude-session-extractor.git
-cd claude-session-extractor
+git clone https://github.com/jPress05/claude-session-extractor-app.git
+cd claude-session-extractor-app
 ./scripts/build_app.sh --install
 ```
 
@@ -55,7 +55,7 @@ All discovery, search, preview, and export operations read local files on your M
 
 ## Acknowledgments
 
-Inspired by [ZeroSumQuant/claude-conversation-extractor](https://github.com/ZeroSumQuant/claude-conversation-extractor) (MIT License) by Dustin Kirby, which pioneered extracting Claude Code's local JSONL conversation logs from the command line.
+Inspired by [ZeroSumQuant/claude-conversation-extractor](https://github.com/ZeroSumQuant/claude-conversation-extractor) (MIT License) by Dustin Kirby, a CLI utility for exporting local Claude Code conversation logs.
 
 ## License
 
